@@ -7,6 +7,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LongAudioPlayer.Server", "L
 EndProject
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "longaudioplayer.client", "longaudioplayer.client\longaudioplayer.client.esproj", "{2B9477AD-BCC1-4E0A-85F0-A3D9468F705D}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{2799117C-CA7B-4571-8B93-8DAE4E8E8548}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{CBE338B4-F7CD-4BE9-A767-5C8BEAB4A10F}"
+	ProjectSection(SolutionItems) = preProject
+		ci.yml = ci.yml
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LongAudioPlayer.Server.Tests", "LongAudioPlayer.Server.Tests\LongAudioPlayer.Server.Tests.csproj", "{5D42A35E-8A98-4316-8A34-ABC5BCA23B87}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,9 +32,16 @@ Global
 		{2B9477AD-BCC1-4E0A-85F0-A3D9468F705D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2B9477AD-BCC1-4E0A-85F0-A3D9468F705D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2B9477AD-BCC1-4E0A-85F0-A3D9468F705D}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{5D42A35E-8A98-4316-8A34-ABC5BCA23B87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D42A35E-8A98-4316-8A34-ABC5BCA23B87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D42A35E-8A98-4316-8A34-ABC5BCA23B87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D42A35E-8A98-4316-8A34-ABC5BCA23B87}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CBE338B4-F7CD-4BE9-A767-5C8BEAB4A10F} = {2799117C-CA7B-4571-8B93-8DAE4E8E8548}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2D53098A-5CD5-4046-9329-E38F982E28A4}

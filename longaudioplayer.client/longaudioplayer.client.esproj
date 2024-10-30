@@ -10,6 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="src\components\" />
+    <Folder Include="src\__tests__\" />
     <Folder Include="src\styles\" />
     <Folder Include="src\services\" />
   </ItemGroup>

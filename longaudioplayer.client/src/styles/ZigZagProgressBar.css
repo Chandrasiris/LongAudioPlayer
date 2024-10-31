@@ -1,0 +1,17 @@
+/* src/styles/ZigZagProgressBar.css */
+
+.zigzag-progress-bar {
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
+    .zigzag-progress-bar path {
+        stroke: #333;
+        stroke-width: 2;
+    }
+
+    .zigzag-progress-bar circle {
+        transition: cx 0.1s linear, cy 0.1s linear;
+    }

@@ -1,49 +1,65 @@
-import { useEffect, useState } from 'react';
+// src/App.jsx
+import React, { useState, useRef } from 'react';
 import './App.css';
+import AudioPlayerControls from './components/AudioPlayerControls';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPlus } from '@fortawesome/free-solid-svg-icons';
 
 function App() {
-    const [forecasts, setForecasts] = useState();
+    const [file, setFile] = useState(null);
+    const [audioSrc, setAudioSrc] = useState("");
+    const [playlist, setPlaylist] = useState([]);
+    const fileInputRef = useRef(null);
 
-    useEffect(() => {
-        populateWeatherData();
-    }, []);
+    const handleFileChange = (event) => {
+        const files = Array.from(event.target.files);
+        setPlaylist((prevPlaylist) => [...prevPlaylist, ...files]);
+    };
 
-    const contents = forecasts === undefined
-        ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
-        : <table className="table table-striped" aria-labelledby="tabelLabel">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Temp. (C)</th>
-                    <th>Temp. (F)</th>
-                    <th>Summary</th>
-                </tr>
-            </thead>
-            <tbody>
-                {forecasts.map(forecast =>
-                    <tr key={forecast.date}>
-                        <td>{forecast.date}</td>
-                        <td>{forecast.temperatureC}</td>
-                        <td>{forecast.temperatureF}</td>
-                        <td>{forecast.summary}</td>
-                    </tr>
-                )}
-            </tbody>
-        </table>;
+    const handleAddFileClick = () => {
+        fileInputRef.current.click();  // Trigger file input on button click
+    };
+
+    const selectFile = (fileItem) => {
+        setFile(fileItem);
+        setAudioSrc(URL.createObjectURL(fileItem));
+    };
 
     return (
-        <div>
-            <h1 id="tabelLabel">Weather forecast</h1>
-            <p>This component demonstrates fetching data from the server.</p>
-            {contents}
+        <div className="audio-player-container">
+            <h1>Long Audio Player</h1>
+
+            {/* Playlist Section */}
+            <div className="playlist">
+                <h3>Playlist</h3>
+                <button className="add-file-button" onClick={handleAddFileClick}>
+                    <FontAwesomeIcon icon={faPlus} /> Add Item
+                </button>
+                <input
+                    type="file"
+                    accept="audio/*"
+                    multiple
+                    ref={fileInputRef}
+                    style={{ display: 'none' }}
+                    onChange={handleFileChange}
+                />
+                <div className="playlist-items">
+                    {playlist.map((fileItem, index) => (
+                        <button
+                            key={index}
+                            onClick={() => selectFile(fileItem)}
+                            className={`playlist-item ${file === fileItem ? 'active' : ''}`}
+                        >
+                            {fileItem.name}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            {/* Audio Player Controls */}
+            {audioSrc && <AudioPlayerControls audioSrc={audioSrc} file={file} />}
         </div>
     );
-    
-    async function populateWeatherData() {
-        const response = await fetch('weatherforecast');
-        const data = await response.json();
-        setForecasts(data);
-    }
 }
 
 export default App;

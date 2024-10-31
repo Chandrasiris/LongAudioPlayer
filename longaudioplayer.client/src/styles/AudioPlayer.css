@@ -1,0 +1,132 @@
+.audio-player-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+}
+
+.circular-progress-bar {
+    margin-bottom: 10px;
+}
+
+input[type="range"] {
+    width: 150px;
+}
+
+/* Mobile-Specific Adjustments */
+@media (max-width: 768px) {
+    .audio-player-controls {
+        padding: 5px;
+        gap: 10px;
+    }
+
+    .bookmarks button {
+        font-size: 10px;
+        padding: 4px;
+    }
+
+    .time-insights {
+        font-size: 12px;
+    }
+
+    .icon-button {
+        font-size: 16px;
+    }
+}
+
+
+
+
+.bookmarks {
+    display: grid;
+    flex-wrap: wrap;
+    gap: 5px; /* Space between buttons */
+    max-width: 300px; /* Set maximum width for the bookmark area */
+    margin-top: 10px;
+    text-align: center;
+}
+
+    .bookmarks h3 {
+        grid-column: span 3; /* Header spans all columns */
+        margin: 0;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .bookmarks button {
+        flex: 1 1 5%; /* Each button takes about 30% of the row */
+        min-width: 60px; /* Minimum width to keep buttons from becoming too narrow */
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        padding: 5px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 12px; /* Smaller font for compact display */
+    }
+
+        .bookmarks button:hover {
+            background-color: lightcoral;
+        }
+
+.progress-bar-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.time-insights {
+    margin-top : 1px;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+}
+
+    .time-insights span {
+        font-weight: bold;
+    }
+
+.icon-button {
+    background-color: white;
+    border: none;
+    cursor: pointer;
+    color: #333;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+
+}
+
+    .icon-button:hover {
+        color: yellow;
+    }
+
+.trash-bin {
+    color: #ff4d4d;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    border: 1px solid #ff4d4d;
+    transition: background-color 0.3s ease;
+}
+
+    .trash-bin:hover {
+        background-color: #ffe6e6;
+    }
+

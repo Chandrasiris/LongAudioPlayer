@@ -53,7 +53,7 @@ input[type="range"] {
     display: grid;
     flex-wrap: wrap;
     gap: 5px; /* Space between buttons */
-    max-width: 300px; /* Set maximum width for the bookmark area */
+    max-width: 100%; /* Set maximum width for the bookmark area */
     margin-top: 10px;
     text-align: center;
 }

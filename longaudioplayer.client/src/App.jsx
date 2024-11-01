@@ -13,7 +13,14 @@ function App() {
 
     const handleFileChange = (event) => {
         const files = Array.from(event.target.files);
-        setPlaylist((prevPlaylist) => [...prevPlaylist, ...files]);
+        const audioFiles = files.filter(file => file.type.startsWith("audio/"));
+
+        if (!audioFiles.length < files.length) {
+            setPlaylist((prevPlaylist) => [...prevPlaylist, ...files]);
+        }
+        else {
+            alert("Only audio files are allowed!");
+        }
     };
 
     const handleAddFileClick = () => {
@@ -58,6 +65,13 @@ function App() {
 
             {/* Audio Player Controls */}
             {audioSrc && <AudioPlayerControls audioSrc={audioSrc} file={file} />}
+
+            {/* README Link */}
+            <div className="readme-link">
+                <a href="/README.html" target="_blank" rel="noopener noreferrer">
+                    View README Documentation
+                </a>
+            </div>
         </div>
     );
 }

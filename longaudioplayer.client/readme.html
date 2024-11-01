@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Audio Player - README</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            color: #333;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            overflow-x: auto;
+            border-left: 3px solid #007bff;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+    <h1>Long Audio Player</h1>
+    <p>This document provides an overview of the Long Audio Player project, its features, setup instructions, and usage information.</p>
+
+    <h2>Project Overview</h2>
+    <p>The Long Audio Player is a custom audio player designed to play long-form audio files like audiobooks. Unlike standard players, it features a unique, non-linear progress bar and a memory system that keeps track of bookmarks and the last play position.</p>
+
+    <h2>Features</h2>
+    <ul>
+        <li>Curved zigzag progress bar for non-linear tracking.</li>
+        <li>Ability to add and manage bookmarks with drag-and-drop deletion.</li>
+        <li>Memory system to recall last play position and bookmarks for each file.</li>
+        <li>Mobile-friendly design, adaptable to different screen sizes.</li>
+        <li>Playlist functionality with multiple audio files.</li>
+    </ul>
+
+    <h2>Installation & Setup</h2>
+    <ol>
+        <li>Clone the repository to your local machine.</li>
+        <li>Ensure you have <code>Node.js</code> installed.</li>
+        <li>
+            Navigate to the project directory and run:
+            <pre><code>npm install</code></pre>
+            This will install the required dependencies.
+        </li>
+        <li>
+            Start the development server by running:
+            <pre><code>npm start</code></pre>
+        </li>
+        <li>Open the player in your browser at <a href="http://localhost:5173" target="_blank">http://localhost:5173</a>.</li>
+    </ol>
+
+    <h2>Usage</h2>
+    <p>To use the Long Audio Player:</p>
+    <ol>
+        <li>Click the "Add Item" button to upload audio files to the playlist.</li>
+        <li>Select a file from the playlist to start playback.</li>
+        <li>Use the zigzag progress bar to monitor the current position. Click or drag to seek within the audio.</li>
+        <li>Use the bookmark button to add bookmarks, and drag them to the trash bin to delete them.</li>
+    </ol>
+
+    <h2>Project Structure</h2>
+    <p>Key components of this project:</p>
+    <ul>
+        <li><code>App.jsx</code> - Main application component, handles file selection and playlist.</li>
+        <li><code>AudioPlayerControls.jsx</code> - Audio player controls including play/pause, bookmarks, and seeking.</li>
+        <li><code>ZigZagProgressBar.jsx</code> - Custom zigzag progress bar component for unique tracking.</li>
+        <li><code>App.css</code> - General styling for the application layout and components.</li>
+    </ul>
+
+    <h2>Technologies Used</h2>
+    <ul>
+        <li>React - For building the user interface.</li>
+        <li>HTML5 Audio API - For audio playback control.</li>
+        <li>Local Storage - To persist bookmarks and playback position between sessions.</li>
+        <li>FontAwesome - For icons used in the player interface.</li>
+    </ul>
+
+    <h2>License</h2>
+    <p>This project is open-source and available under the MIT License. See the <code>LICENSE</code> file for more details.</p>
+
+    <h2>Contact</h2>
+    <p>If you have any questions or feedback, feel free to reach out.</p>
+
+    <p><a href="index.html">Back to Player</a></p>
+</body>
+</html>

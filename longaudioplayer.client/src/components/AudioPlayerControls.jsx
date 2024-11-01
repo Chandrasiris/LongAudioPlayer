@@ -175,5 +175,4 @@ const AudioPlayerControls = ({ audioSrc, file }) => {
         </div>
     );
 };
-
 export default AudioPlayerControls;

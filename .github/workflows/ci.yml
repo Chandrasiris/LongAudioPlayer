@@ -1,0 +1,59 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Setup Node
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18.x'
+
+    - name: Install dependencies (Client)
+      working-directory: LongAudioPlayer.Client
+      run: npm install
+
+    - name: Install dependencies (Server)
+      working-directory: LongAudioPlayer.Server
+      run: dotnet restore
+
+    - name: Build Client
+      working-directory: LongAudioPlayer.Client
+      run: npm run build
+
+    - name: Build Server
+      working-directory: LongAudioPlayer.Server
+      run: dotnet build --configuration Release
+
+    - name: Run Tests
+      working-directory: LongAudioPlayer.Server
+      run: dotnet test --configuration Release --no-build --verbosity normal
+
+    - name: Publish Server
+      working-directory: LongAudioPlayer.Server
+      run: dotnet publish --configuration Release --output ./publish
+
+    - name: Deploy to Azure Web Apps
+      uses: azure/webapps-deploy@v2
+      with:
+        app-name: '<Your-Azure-App-Name>'
+        slot-name: 'production'
+        publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        package: LongAudioPlayer.Server/publish
